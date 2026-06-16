@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/Aman/Downloads/chakra-biofuels.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chakra Biofuels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./index_files/css2" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #1B2E22;
+    --green-2: #243B2B;
+    --cream:   #F2EDE4;
+    --gold:    #C99A3D;
+    --stone:   #8A8478;
+    --light:   #E8E2D8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--green);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 52px;
+    mix-blend-mode: normal;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 52px 80px;
+    overflow: hidden;
+  }
+
+  .chakra-ring {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    transform: translateY(-50%);
+    width: min(560px, 60vw);
+    height: min(560px, 60vw);
+    animation: spin 80s linear infinite;
+    opacity: 0.13;
+    pointer-events: none;
+  }
+
+  @keyframes spin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to   { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chakra-ring { animation: none; }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    max-width: 820px;
+    margin-bottom: 40px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--stone);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 52px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .hero-cta:hover {
+    color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: var(--stone);
+    animation: scrollpulse 2s ease-in-out infinite;
+    transform-origin: top;
+  }
+
+  @keyframes scrollpulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50%       { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  /* ── DIVIDER ── */
+  .rule {
+    height: 1px;
+    background: rgba(242,237,228,0.08);
+    margin: 0 52px;
+  }
+
+  /* ── WHAT WE DO ── */
+  #what {
+    padding: 120px 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(32px, 3.5vw, 52px);
+    line-height: 1.15;
+    color: var(--cream);
+  }
+
+  .what-body {
+    padding-top: 60px;
+  }
+
+  .what-body p {
+    font-size: 14px;
+    color: var(--stone);
+    line-height: 1.9;
+    margin-bottom: 24px;
+    max-width: 440px;
+  }
+
+  .steps {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(242,237,228,0.08);
+    align-items: start;
+  }
+
+  .step:last-child { border-bottom: 1px solid rgba(242,237,228,0.08); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+
+  .step-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ── NUMBERS ── */
+  #numbers {
+    background: var(--cream);
+    color: var(--green);
+    padding: 120px 52px;
+  }
+
+  #numbers .section-label { color: var(--gold); }
+
+  .numbers-head {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.2;
+    color: var(--green);
+    max-width: 560px;
+    margin-bottom: 80px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 0 40px 0 0;
+    border-right: 1px solid rgba(27,46,34,0.12);
+  }
+
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; padding-right: 0; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 4vw, 64px);
+    line-height: 1;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .stat-num span {
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--stone);
+    line-height: 1.6;
+    max-width: 160px;
+  }
+
+  .margin-callout {
+    margin-top: 80px;
+    padding-top: 52px;
+    border-top: 1px solid rgba(27,46,34,0.1);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px;
+    align-items: center;
+  }
+
+  .callout-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(22px, 2.2vw, 34px);
+    line-height: 1.3;
+    color: var(--green);
+  }
+
+  .callout-sub {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  /* ── WHY NOW ── */
+  #why {
+    padding: 120px 52px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 52px;
+    margin-top: 64px;
+  }
+
+  .why-item {}
+
+  .why-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .why-desc {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.85;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--green-2);
+    padding: 120px 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .contact-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .contact-body { }
+
+  .contact-detail {
+    margin-bottom: 32px;
+  }
+
+  .contact-detail-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-detail-val {
+    font-size: 14px;
+    color: var(--cream);
+  }
+
+  .contact-detail-val a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(242,237,228,0.2);
+    transition: border-color 0.2s;
+  }
+
+  .contact-detail-val a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 36px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(242,237,228,0.06);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--stone);
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--stone);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 24px 24px; }
+    .nav-links { gap: 20px; }
+
+    #hero { padding: 0 24px 72px; }
+    .hero-scroll { right: 24px; }
+
+    #what { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
+    .what-body { padding-top: 0; }
+
+    #numbers { padding: 80px 24px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .stat-item { border-right: none; padding-right: 0; }
+    .margin-callout { grid-template-columns: 1fr; gap: 24px; }
+
+    #why { padding: 80px 24px; }
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    #contact { grid-template-columns: 1fr; gap: 52px; padding: 80px 24px; }
+
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+
+    .rule { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="file:///C:/Users/Aman/Downloads/chakra-biofuels.html#" class="nav-logo">Chakra Biofuels</a>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/Aman/Downloads/chakra-biofuels.html#what">About</a></li>
+    <li><a href="file:///C:/Users/Aman/Downloads/chakra-biofuels.html#numbers">Numbers</a></li>
+    <li><a href="file:///C:/Users/Aman/Downloads/chakra-biofuels.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- Rotating chakra ring SVG -->
+  <svg class="chakra-ring" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="200" cy="200" r="196" stroke="#C99A3D" stroke-width="1"></circle>
+    <circle cx="200" cy="200" r="150" stroke="#C99A3D" stroke-width="0.5"></circle>
+    <circle cx="200" cy="200" r="80" stroke="#C99A3D" stroke-width="0.5"></circle>
+    <circle cx="200" cy="200" r="12" fill="#C99A3D" opacity="0.6"></circle>
+    <!-- 12 spokes -->
+    <line x1="200" y1="4" x2="200" y2="50" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="200" y1="350" x2="200" y2="396" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="4" y1="200" x2="50" y2="200" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="350" y1="200" x2="396" y2="200" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="59" y1="59" x2="94" y2="94" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="306" y1="306" x2="341" y2="341" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="341" y1="59" x2="306" y2="94" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="94" y1="306" x2="59" y2="341" stroke="#C99A3D" stroke-width="1"></line>
+    <line x1="104" y1="28" x2="122" y2="70" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="296" y1="330" x2="278" y2="372" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="28" y1="104" x2="70" y2="122" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="330" y1="296" x2="372" y2="278" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="296" y1="28" x2="278" y2="70" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="104" y1="330" x2="122" y2="372" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="372" y1="104" x2="330" y2="122" stroke="#C99A3D" stroke-width="0.6"></line>
+    <line x1="28" y1="296" x2="70" y2="278" stroke="#C99A3D" stroke-width="0.6"></line>
+    <!-- Small arc markers -->
+    <circle cx="200" cy="4" r="3" fill="#C99A3D"></circle>
+    <circle cx="200" cy="396" r="3" fill="#C99A3D"></circle>
+    <circle cx="4" cy="200" r="3" fill="#C99A3D"></circle>
+    <circle cx="396" cy="200" r="3" fill="#C99A3D"></circle>
+    <circle cx="61" cy="61" r="2.5" fill="#C99A3D"></circle>
+    <circle cx="339" cy="339" r="2.5" fill="#C99A3D"></circle>
+    <circle cx="339" cy="61" r="2.5" fill="#C99A3D"></circle>
+    <circle cx="61" cy="339" r="2.5" fill="#C99A3D"></circle>
+  </svg>
+
+  <p class="hero-eyebrow">Pune, India &nbsp;·&nbsp; Est. 2026</p>
+
+  <h1 class="hero-title">
+    Waste oil,<br>
+    <em>exported</em><br>
+    as certified fuel.
+  </h1>
+
+  <p class="hero-sub">
+    We collect used cooking oil from India's restaurants and institutions, certify it to global biofuel standards, and deliver it to refiners in Europe and Japan.
+  </p>
+
+  <a href="file:///C:/Users/Aman/Downloads/chakra-biofuels.html#what" class="hero-cta">Learn how it works</a>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+<div class="rule"></div>
+
+<!-- WHAT WE DO -->
+<section id="what">
+  <div class="what-left">
+    <p class="section-label">What we do</p>
+    <h2 class="section-title">A supply chain that didn't exist.</h2>
+  </div>
+  <div class="what-body">
+    <p>
+      India generates 3.49 million tonnes of used cooking oil every year. Less than 10% is formally collected. The rest re-enters the food chain or pollutes drains.
+    </p>
+    <p>
+      Simultaneously, Europe and Japan are mandating sustainable aviation fuel and biodiesel blends — and actively hunting for traceable feedstock. India sits in the middle of both problems.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div>
+          <p class="step-name">Collect</p>
+          <p class="step-desc">We work with hotels, restaurants, cloud kitchens, hospital canteens, and institutional kitchens across Pune to collect used cooking oil at source.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div>
+          <p class="step-name">Certify</p>
+          <p class="step-desc">Oil is filtered, dehydrated, and tested to meet export specifications. We are pursuing ISCC certification — the standard required by EU biodiesel and SAF refiners.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div>
+          <p class="step-name">Export</p>
+          <p class="step-desc">Certified UCO ships via Nhava Sheva to verified buyers in the EU and Japan, where it is processed into biodiesel or sustainable aviation fuel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <p class="section-label">The market</p>
+  <p class="numbers-head">A global shortfall India is uniquely positioned to fill.</p>
+
+  <div class="stats-grid">
+    <div class="stat-item">
+      <p class="stat-num">3.49<span>M</span></p>
+      <p class="stat-label">Tonnes of UCO generated in India annually</p>
+    </div>
+    <div class="stat-item">
+      <p class="stat-num">$17<span>B</span></p>
+      <p class="stat-label">Global UCO market in 2025, growing to $36.9B by 2036</p>
+    </div>
+    <div class="stat-item">
+      <p class="stat-num">&lt;10<span>%</span></p>
+      <p class="stat-label">Of India's UCO formally collected today</p>
+    </div>
+    <div class="stat-item">
+      <p class="stat-num">87<span>%</span></p>
+      <p class="stat-label">Net margin per tonne with institutional sourcing and ISCC pricing</p>
+    </div>
+  </div>
+
+  <div class="margin-callout">
+    <p class="callout-text">
+      ₹54,000 per tonne today.<br>₹1,02,000 per tonne<br>after ISCC certification.
+    </p>
+    <p class="callout-sub">
+      Our current collection network already generates positive margins at spot pricing. ISCC certification — the single unlock that commands EU-grade premiums — is the primary use of our seed round.
+    </p>
+  </div>
+</section>
+
+<div class="rule" style="background: rgba(27,46,34,0.15);"></div>
+
+<!-- WHY NOW -->
+<section id="why">
+  <p class="section-label">Why now</p>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L29 24H3L16 3Z" stroke="#C99A3D" stroke-width="1.2" stroke-linejoin="round"></path>
+      </svg>
+      <p class="why-title">SAF mandates are live</p>
+      <p class="why-desc">The EU, Japan, and India all have active sustainable aviation fuel mandates. UCO is the primary waste-based feedstock. Demand is regulatory, not cyclical.</p>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="2" stroke="#C99A3D" stroke-width="1.2"></rect>
+        <path d="M3 12H29" stroke="#C99A3D" stroke-width="0.8"></path>
+        <path d="M12 12V29" stroke="#C99A3D" stroke-width="0.8"></path>
+      </svg>
+      <p class="why-title">China stepped back</p>
+      <p class="why-desc">China canceled UCO export rebates in 2024 and redirected supply to its own SAF programme. European refiners are now actively sourcing from India and Southeast Asia.</p>
+    </div>
+    <div class="why-item">
+      <svg class="why-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" stroke="#C99A3D" stroke-width="1.2"></circle>
+        <path d="M16 8V16L21 19" stroke="#C99A3D" stroke-width="1.2" stroke-linecap="round"></path>
+      </svg>
+      <p class="why-title">India's RUCO window</p>
+      <p class="why-desc">FSSAI's RUCO programme mandates that large food businesses dispose of UCO only through certified agencies. Enforcement is tightening — early movers gain captive supply.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-title">
+    Let's talk<br>
+    about <em>your</em><br>
+    UCO supply.
+  </h2>
+
+  <div class="contact-body">
+    <p style="font-size:14px;color:var(--stone);line-height:1.9;max-width:380px;">
+      Whether you are a biofuel refiner looking for certified feedstock, a food business seeking compliant UCO disposal, or an investor — we'd like to hear from you.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Chakra Biofuels Private Limited</span>
+  <span class="footer-tagline">Turning India's waste into the world's fuel.</span>
+</footer>
+
+
+
+</body></html>
